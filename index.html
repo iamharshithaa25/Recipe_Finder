@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Recipe Box — find something good to cook</title>
+<meta name="description" content="A card-catalog for recipes. Search, filter by category, and pin your favorites." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="grain"></div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="4" y="8" width="40" height="32" rx="2" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M4 16H44" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M24 16V40" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <circle cx="24" cy="12" r="1.6" fill="currentColor"/>
+        </svg>
+        <div>
+          <p class="eyebrow">Vol. 1 — a growing collection</p>
+          <h1>The Recipe Box</h1>
+        </div>
+      </div>
+      <p class="tagline">Pull a card, find something good to cook tonight. <span class="tagline-accent">2,600+ recipes</span> filed by hand.</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- SEARCH DRAWER -->
+    <section class="drawer" aria-label="Search the recipe box">
+      <div class="drawer-face">
+        <div class="drawer-handle" aria-hidden="true"></div>
+        <form class="search-row" id="searchForm">
+          <label for="searchInput" class="visually-hidden">Search recipes</label>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="text" id="searchInput" placeholder="Search by dish, e.g. &quot;dumplings&quot;, &quot;tikka&quot;, &quot;brownies&quot;…" autocomplete="off" />
+          <button type="submit">File a search</button>
+        </form>
+        <button class="shuffle-btn" id="shuffleBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h4l6 12h6M4 18h4l1.5-3M16 6h4M16 6l-2.5 2.5M16 6l-2.5-2.5M20 18l-2.5-2.5M20 18l-2.5 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Surprise me
+        </button>
+      </div>
+    </section>
+
+    <!-- CATEGORY TABS -->
+    <nav class="tab-row" id="tabRow" aria-label="Filter by category">
+      <button class="tab is-active" data-cat="" style="--tab-color: var(--accent-turmeric)">All cards</button>
+      <!-- populated dynamically -->
+    </nav>
+
+    <!-- STATUS LINE -->
+    <div class="status-line" id="statusLine">Loading the drawer…</div>
+
+    <!-- RESULTS -->
+    <section class="catalog" id="catalog" aria-live="polite"></section>
+
+    <button class="load-more" id="loadMoreBtn" hidden>Pull more cards</button>
+  </main>
+
+  <footer class="site-footer">
+    <p>Recipes filed via <a href="https://www.themealdb.com/api.php" target="_blank" rel="noopener">TheMealDB</a>. Built for the kitchen table, not the boardroom.</p>
+  </footer>
+
+  <!-- RECIPE CARD MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card" id="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close recipe card">✕</button>
+      <div id="modalContent"><!-- populated dynamically --></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
